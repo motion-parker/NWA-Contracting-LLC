@@ -46,19 +46,27 @@ import { html, Component, render } from './vendor/standalone.module.js';
 class Site extends Component {
   constructor(p) {
     super(p);
-    this.state = { w: 0, t: 0, t2: 0, rv: false, rx: -1, gift: false, seen: false, tip: false, tab: 0, day: 0, auto: true, q: 0, qa: [-1, -1, -1], done: false, sqft: 400, fin: 1, job: 0, ba: 50, faq: 0 };
+    this.state = { w: 0, t: 0, t2: 0, rv: false, rx: -1, gift: false, seen: false, tip: false, gv: false, tab: 0, day: 0, auto: true, q: 0, qa: [-1, -1, -1], done: false, sqft: 400, fin: 1, job: 0, ba: 50, faq: 0 };
   }
   startStats() {
     if (this.si) return;
     this.si = setInterval(() => { if (this.state.t2 >= 1) { clearInterval(this.si); return; } this.setState({ t2: Math.min(1, this.state.t2 + 0.025) }); }, 35);
   }
   componentDidMount() {
-    this.ti = setTimeout(() => { if (!this.state.seen) this.setState({ tip: true }); }, 3500);
+    this.onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (y > 700 && !this.state.gv) {
+        this.setState({ gv: true });
+        window.removeEventListener('scroll', this.onScroll);
+        this.ti = setTimeout(() => { if (!this.state.seen) this.setState({ tip: true }); }, 2500);
+      }
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
     this.wi = setInterval(() => this.setState({ w: (this.state.w + 1) % 4 }), 2600);
     this.ci = setInterval(() => { if (this.state.t >= 1) { clearInterval(this.ci); return; } this.setState({ t: Math.min(1, this.state.t + 0.04) }); }, 40);
     this.di = setInterval(() => { if (this.state.auto) this.setState({ day: (this.state.day + 1) % 6 }); }, 2600);
   }
-  componentWillUnmount() { clearTimeout(this.ti); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearInterval(this.si); clearInterval(this.wi); clearInterval(this.ci); clearInterval(this.di); }
+  componentWillUnmount() { clearTimeout(this.ti); window.removeEventListener('scroll', this.onScroll); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearInterval(this.si); clearInterval(this.wi); clearInterval(this.ci); clearInterval(this.di); }
   render() { const v = this.renderVals(); return html`<div style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#16181B;background:#F4F4F2;padding:10px 10px 0;min-width:0">
 
 
@@ -386,7 +394,8 @@ ${f.open?html`<p class="swap" style="margin:0 46px 20px 34px;font-size:14.5px;li
 </main>
 
 
-<div style="position:fixed;right:16px;bottom:92px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none">
+${v.giftVisible?html`
+<div class="pop" style="position:fixed;right:16px;bottom:92px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;transform-origin:bottom right">
 ${v.giftOpen?html`
 <div class="swap" role="dialog" aria-label="A note for Mike" style="pointer-events:auto;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 190px));overflow:auto;border-radius:24px;background:#fff;color:#16181B;box-shadow:0 30px 70px rgba(10,11,13,.35),0 0 0 1px rgba(22,24,27,.06)">
 <div style="position:relative;overflow:hidden;padding:22px 22px 20px;background:radial-gradient(80% 90% at 90% 0%,rgba(255,255,255,.16),transparent 60%),${v.grad};color:#fff">
@@ -415,6 +424,7 @@ ${v.showTip?html`<span class="swap" style="pointer-events:none;background:#fff;c
 ${v.showDot?html`<span class="ping" style="position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #0B0C0E"></span>`:null}
 </button>
 </div>
+`:null}
 
 
 <div style="position:sticky;bottom:14px;z-index:5;display:flex;justify-content:center;padding:0 14px;margin-top:-90px;pointer-events:none">
@@ -540,7 +550,7 @@ ${v.showDot?html`<span class="ping" style="position:absolute;top:2px;right:2px;w
     ];
     const faqs = FQ.map((x, i) => ({ n: i + 1, q: x[0], a: x[1], open: s.faq === i, sign: s.faq === i ? '−' : '+', bb: i < FQ.length - 1 ? '1px solid #EEEEEC' : '0', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) }));
     return {
-      giftOpen: s.gift, showTip: s.tip && !s.gift && !s.seen, showDot: !s.seen,
+      giftVisible: s.gv, giftOpen: s.gift, showTip: s.tip && !s.gift && !s.seen, showDot: !s.seen,
       toggleGift: () => this.setState({ gift: !s.gift, seen: true, tip: false }),
       giftItems: [
         { n: 1, t: 'This website, finished', d: 'Your photos, your prices, live on your domain. Built to show up on Google and in AI search.' },
