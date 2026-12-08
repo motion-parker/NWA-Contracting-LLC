@@ -32,6 +32,7 @@ button{font:inherit}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .4s ease both}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wu{from{transform:translateY(0)}to{transform:translateY(-50%)}}@keyframes wd{from{transform:translateY(-50%)}to{transform:translateY(0)}}.col.up{animation:wu 46s linear infinite}.col.down{animation:wd 52s linear infinite}.wall:hover .col,.wall:active .col{animation-play-state:paused}
 @keyframes ping{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}.ping{animation:ping 1.6s ease-in-out infinite}
 .gt{-webkit-background-clip:text;background-clip:text;color:transparent}
 input[type=range]{width:100%;height:28px;accent-color:#16181B}
@@ -221,19 +222,32 @@ ${v.done?html`<span class="pop" style="position:absolute;top:14px;right:14px;wid
 <span style="font-size:15px;line-height:1.5;color:rgba(255,255,255,.75)">of homeowners recommend NWA Contracting. Every single review.</span>
 <span style="font-size:12.5px;color:rgba(255,255,255,.6)">5.0 on Google · 100% recommend on Facebook</span>
 </div>
-<div ref=${v.revRef} style="flex:2 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,30%),1fr));gap:10px;align-items:start">
-${(v.reviews||[]).map((r,$index)=>html`
-<figure style="margin:0;grid-column:${r.span};background:#fff;border-radius:20px;padding:14px;box-shadow:0 10px 26px rgba(17,19,22,.05);display:flex;flex-direction:column;gap:9px;opacity:${r.op};transform:${r.tf};filter:${r.fl};transition:opacity .6s ease ${r.d}ms,transform .6s cubic-bezier(.2,.7,.2,1) ${r.d}ms,filter .6s ease ${r.d}ms">
+<div class="wall" aria-label="Customer reviews" style="flex:2 1 560px;min-width:0;height:560px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%)">
+<div class="col up">
+${(v.colA||[]).map((r,$index)=>html`
+<figure style="margin:0 0 10px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 8px 22px rgba(17,19,22,.05);display:flex;flex-direction:column;gap:9px">
 <div style="display:flex;align-items:center;gap:8px"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:${r.c};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">${r.i}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><strong style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name}</strong><span style="font-size:10.5px;color:#7A8088">${r.when}</span></span>${r.g?html`<svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M44 24.5c0-1.5-.1-2.9-.4-4.3H24v8.1h11.3a9.6 9.6 0 0 1-4.2 6.3v5.3h6.8C41.8 36.3 44 30.9 44 24.5z" /><path fill="#34A853" d="M24 45c5.7 0 10.5-1.9 14-5.1l-6.8-5.3a12.6 12.6 0 0 1-18.8-6.6h-7v5.4A21 21 0 0 0 24 45z" /><path fill="#FBBC05" d="M12.4 28a12.6 12.6 0 0 1 0-8v-5.4h-7a21 21 0 0 0 0 18.8z" /><path fill="#EA4335" d="M24 11.3c3.1 0 5.9 1.1 8.1 3.2l6-6A21 21 0 0 0 5.3 14.6l7 5.4A12.5 12.5 0 0 1 24 11.3z" /></svg>`:null}${r.f?html`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#16181B" /><path d="M13.2 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9a17 17 0 0 0-1.9-.1c-1.9 0-3.2 1.2-3.2 3.3v1.8H8.5v2.5h2.1v6.2z" fill="#fff" /></svg>`:null}</div>
 ${r.g?html`<span style="letter-spacing:1px;color:#E3A008;font-size:11.5px">★★★★★</span>`:null}${r.f?html`<span style="align-self:flex-start;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#3A3F46;background:#F4F4F2;padding:3px 8px;border-radius:999px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="3.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Recommends</span>`:null}
-<blockquote style="margin:0;font-size:13px;line-height:1.5;color:#2A2F35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${r.clamp};overflow:hidden">${r.q}</blockquote>
-${r.pics?html`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px"><img src=${r.p1} alt=${r.alt1} style="width:100%;height:${r.ph}px;object-fit:cover;border-radius:10px;display:block" /><img src=${r.p2} alt=${r.alt2} style="width:100%;height:${r.ph}px;object-fit:cover;border-radius:10px;display:block" /></div>`:null}
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><figcaption style="font-size:10.5px;font-weight:600;color:#5B6068;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.tag}</figcaption>${r.long?html`<button onClick=${r.toggle} aria-expanded=${r.open} style="flex:none;border:0;background:transparent;padding:6px 0;min-height:28px;font-size:11.5px;font-weight:700;color:#16181B;cursor:pointer">${r.more}</button>`:null}</div>
+<blockquote style="margin:0;font-size:13px;line-height:1.5;color:#2A2F35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden">${r.q}</blockquote>
+${r.pics?html`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px"><img src=${r.p1} alt=${r.alt1} style="width:100%;height:70px;object-fit:cover;border-radius:10px;display:block" /><img src=${r.p2} alt=${r.alt2} style="width:100%;height:70px;object-fit:cover;border-radius:10px;display:block" /></div>`:null}
+<figcaption style="font-size:10.5px;font-weight:600;color:#5B6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.tag}</figcaption>
+</figure>
+`)}
+</div>
+<div class="col down">
+${(v.colB||[]).map((q,$index)=>html`
+<figure style="margin:0 0 10px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 8px 22px rgba(17,19,22,.05);display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:30px;height:30px;flex:none;border-radius:50%;background:${q.c};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px">${q.i}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><strong style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${q.name}</strong><span style="font-size:10.5px;color:#7A8088">${q.when}</span></span>${q.g?html`<svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M44 24.5c0-1.5-.1-2.9-.4-4.3H24v8.1h11.3a9.6 9.6 0 0 1-4.2 6.3v5.3h6.8C41.8 36.3 44 30.9 44 24.5z" /><path fill="#34A853" d="M24 45c5.7 0 10.5-1.9 14-5.1l-6.8-5.3a12.6 12.6 0 0 1-18.8-6.6h-7v5.4A21 21 0 0 0 24 45z" /><path fill="#FBBC05" d="M12.4 28a12.6 12.6 0 0 1 0-8v-5.4h-7a21 21 0 0 0 0 18.8z" /><path fill="#EA4335" d="M24 11.3c3.1 0 5.9 1.1 8.1 3.2l6-6A21 21 0 0 0 5.3 14.6l7 5.4A12.5 12.5 0 0 1 24 11.3z" /></svg>`:null}${q.f?html`<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#16181B" /><path d="M13.2 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9a17 17 0 0 0-1.9-.1c-1.9 0-3.2 1.2-3.2 3.3v1.8H8.5v2.5h2.1v6.2z" fill="#fff" /></svg>`:null}</div>
+${q.g?html`<span style="letter-spacing:1px;color:#E3A008;font-size:11.5px">★★★★★</span>`:null}${q.f?html`<span style="align-self:flex-start;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#3A3F46;background:#F4F4F2;padding:3px 8px;border-radius:999px"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#16181B" stroke-width="3.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Recommends</span>`:null}
+<blockquote style="margin:0;font-size:13px;line-height:1.5;color:#2A2F35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden">${q.q}</blockquote>
+${q.pics?html`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px"><img src=${q.p1} alt=${q.alt1} style="width:100%;height:70px;object-fit:cover;border-radius:10px;display:block" /><img src=${q.p2} alt=${q.alt2} style="width:100%;height:70px;object-fit:cover;border-radius:10px;display:block" /></div>`:null}
+<figcaption style="font-size:10.5px;font-weight:600;color:#5B6068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${q.tag}</figcaption>
 </figure>
 `)}
 </div>
 </div>
-<div aria-label="More reviews" style="overflow:hidden;margin:0 -16px;padding:4px 0"><div class="ml" style="gap:10px">${(v.shorts||[]).map((q,$index)=>html`<span style="flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:12px 18px;font-size:14px;box-shadow:0 6px 18px rgba(17,19,22,.05);white-space:nowrap"><strong style="font-weight:600">"${q.t}"</strong><span style="color:#7A8088;font-size:12.5px">${q.n}</span></span>`)}</div></div>
+</div>
+
 </section>
 
 
@@ -490,11 +504,11 @@ ${v.showDot?html`<span class="ping" style="position:absolute;top:2px;right:2px;w
       { g: false, f: true, pics: false, i: 'J', c: '#6B7078', name: 'Jeff Tucker', when: 'Facebook · Apr 2022', fs: '14.5px', fw: 400, ls: '0', tag: 'Excavation + grading', q: 'Had Mike come out and do some work for me. He came out gave me a bid that was within my budget. He showed up on time and on the day I was told he would do the job. Mike unloaded his machine and then went to town on my property. Mike is a master at making his equipment do the job that needed to be done. After Mike was done with my property it look like a park. If you want a guy that\u2019s going to do what he says he\u2019s going to do and when he\u2019s going to do it, this company is the right company for you. Very highly recommend Mike' }
     ];
     const shorts = [
-      { t: 'This guy is TOP NOTCH! Clean, honest, fair, and professional!', n: 'Chris Whorton' },
-      { t: 'Pays attention to detail and does everything the right way.', n: 'Cole Gatlin' },
-      { t: 'Amazing company, highly recommend! Already getting quotes for more work!', n: 'Bret Nuessen' },
-      { t: 'Showed up when he said he would. Did a quality job.', n: 'Jeffrey Tucker' },
-      { t: 'You can tell that Mike takes pride in doing things the right way.', n: 'Anna Horner' }
+      { t: 'This guy is TOP NOTCH! Clean, honest, fair, and professional!', n: 'Chris Whorton', w: 'Facebook \u00b7 Mar 2024' },
+      { t: 'Pays attention to detail and does everything the right way. Absolutely recommend!', n: 'Cole Gatlin', w: 'Facebook \u00b7 Feb 2025' },
+      { t: 'Amazing company, highly recommend! Already getting quotes for more work!', n: 'Bret Nuessen', w: 'Facebook \u00b7 May 2026' },
+      { t: 'Showed up when he said he would. did a quality job. paid attention to details. was exactly what i needed. feel free to contact me for a recommendation anytime.', n: 'Jeffrey Tucker', w: 'Facebook \u00b7 Sep 2024' },
+      { t: 'NWA Contracting did a great job for us! Excellent work and happy with how it turned out. You can tell that Mike takes pride in doing things the right way.', n: 'Anna Horner', w: 'Facebook \u00b7 Jun 2024' }
     ];
     const I = {
       patio: 'M3 15l9-5 9 5-9 5z M3 15v2l9 5 9-5v-2', wall: 'M3 20h18M4 20V9h16v11M4 13h16M4 16.5h16M9 9v4M15 9v4M12 13v3.5M7 16.5V20M17 16.5V20', drive: 'M4 20h16M6 20V8l6-4 6 4v12M9 20v-6h6v6', walk: 'M8 21c0-6 6-8 6-14M12 21c0-5 6-8 6-14M11 17h3M12 12h3',
@@ -562,7 +576,8 @@ ${v.showDot?html`<span class="ping" style="position:absolute;top:2px;right:2px;w
       day: s.day, pct: s.day * 20, segs, o, done: s.day === 5, dayK: dd.k, dayA: dd.a, dayB: dd.b, dayD: dd.d, dayT: 'd' + s.day,
       nextLabel: s.day === 5 ? 'Watch it again' : 'Next day',
       nextDay: () => this.setState({ auto: false, day: (s.day + 1) % 6 }), prevDay: () => this.setState({ auto: false, day: Math.max(0, s.day - 1) }),
-      reviews: reviews.map((r, i) => { const open = s.rx === i, long = r.q.length > 150; return { ...r, open, long, clamp: open ? 'none' : 4, more: open ? 'Less' : 'More', span: open ? '1 / -1' : 'auto', ph: open ? 200 : 64, d: i * 90, op: s.rv ? 1 : 0, tf: s.rv ? 'none' : 'translateY(18px) scale(.97)', fl: s.rv ? 'none' : 'blur(8px)', toggle: () => this.setState({ rx: open ? -1 : i }) }; }), revRef: this.revRef, shorts: shorts.concat(shorts), recPct: Math.round(100 * e2),
+      colA: (() => { const all = reviews.concat(shorts.map((x, i) => ({ g: false, f: true, pics: false, i: x.n[0], c: ['#3A3F46', '#5B6068', '#8A9098', '#454B53', '#6B7078'][i], name: x.n, when: x.w, tag: 'Recommends NWA Contracting', q: x.t }))); const a = all.filter((_, i) => i % 2 === 0); return a.concat(a); })(),
+      colB: (() => { const all = reviews.concat(shorts.map((x, i) => ({ g: false, f: true, pics: false, i: x.n[0], c: ['#3A3F46', '#5B6068', '#8A9098', '#454B53', '#6B7078'][i], name: x.n, when: x.w, tag: 'Recommends NWA Contracting', q: x.t }))); const b = all.filter((_, i) => i % 2 === 1); return b.concat(b); })(), recPct: Math.round(100 * e2),
       scene, qSegs, qn: qi + 1, qA: s.done ? 'You’re' : cur.a, qB: s.done ? 'on the list.' : cur.b, qKey: 'q' + qi + (s.done ? 'd' : ''),
       opts, showOpts: !s.done && qi < 3, showForm: !s.done && qi === 3, qDone: s.done, canBack: !s.done && s.q > 0,
       qBack: () => this.setState({ q: Math.max(0, s.q - 1) }), submit: () => this.setState({ done: true }),
